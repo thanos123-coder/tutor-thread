@@ -1,0 +1,33 @@
+{
+  "name": "Tutor Thread",
+  "slug": "tutor-thread",
+  "job": "Preserve a student group’s regular tutor when school timetable changes disrupt a weekly series.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "As a tutoring coordinator facing a timetable change, compare keeping a group with one tutor against filling individual sessions. A regular tutor who can attend two of three sessions may yield to another qualified tutor available for all three.",
+  "tables": {
+    "groups": "Use one row per group alias with subject, regular tutor alias or blank, and slots as a chronological list of unique session codes separated by |.",
+    "tutors": "Use a unique tutor alias, subjects and available slot codes separated by |, and capacity in whole group sessions for the period. Identical slot codes represent simultaneous meetings."
+  },
+  "method": "Run two plans from fresh calendars in group order. For continuity, reserve a qualified tutor who can take every session, preferring the regular tutor then input order. Otherwise use the individual rule. For individual sessions prefer the regular tutor, then the previous tutor, then the first eligible tutor. Deduct capacity and block simultaneous bookings. Count transitions between consecutive covered sessions and separately count absences from the regular pairing.",
+  "handoff": "Compare coverage and changes in summary. Review assignments by policy, group and slot. Check gaps with teachers, then reorder groups to see whom a different priority helps.",
+  "limits": "The order affects later groups. Session codes must include a date or week when times recur. Subject labels need a consistent spelling.",
+  "checks": "A fully available substitute gives a continuous three-session series. A tutor with capacity two can never receive a third session or two simultaneous groups.",
+  "pilot": "Replay a term disruption and compare missed sessions and tutor changes against the schedule staff actually issued.",
+  "review": {
+    "change": "Added a confirmation list linking each recovery and any transferred meeting to the tutors in the finished calendar.",
+    "guide": "Use bookingChanges to contact the previous and final tutors for each affected group and slot. The recovery number links the two sides of a transfer.",
+    "test": "Moving Lime at X from Bo to Ash lets Bo cover Pine at Y. Both changes share recovery 1 and the unfilled Z meeting produces no confirmation.",
+    "limit": "Only changed bookings appear in the confirmation list. Check recoveries for remaining gaps and any limited transfer searches."
+  },
+  "upgrade": {
+    "table": "recoveries",
+    "title": "Recover a tutoring session",
+    "guide": "Read transferGroup and transferTo before confirming the tutor for a recovered slot. Check the revisedCalendar and revisedGroups tables for final commitments, switches and substitutions.",
+    "example": "Moving Lime’s first meeting to Ash allows Bo to take Pine that week. Five meetings run and Lime changes tutors once.",
+    "change": "Added a revised continuity calendar with direct cover and single-booking transfers.",
+    "limit": "Each recovery may move one booking. After two million transfer checks, the plan still tests direct cover and the first available same-slot transfer, and marks limited searches."
+  },
+  "tip": "Check fallback groups before promising the same tutor throughout. A full schedule can still require a different tutor at each meeting."
+}

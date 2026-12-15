@@ -1,0 +1,36 @@
+{
+  "groups": [
+    {
+      "group": "Lime",
+      "subject": "Reading",
+      "regular": "Ash",
+      "slots": "W1-Mon|W2-Mon|W3-Mon"
+    },
+    {
+      "group": "Pine",
+      "subject": "Writing",
+      "regular": "Cam",
+      "slots": "W1-Mon|W2-Mon"
+    }
+  ],
+  "tutors": [
+    {
+      "tutor": "Ash",
+      "subjects": "Reading",
+      "available": "W1-Mon|W3-Mon",
+      "capacity": 2
+    },
+    {
+      "tutor": "Bo",
+      "subjects": "Reading|Writing",
+      "available": "W1-Mon|W2-Mon|W3-Mon",
+      "capacity": 3
+    },
+    {
+      "tutor": "Cam",
+      "subjects": "Writing",
+      "available": "W2-Mon",
+      "capacity": 1
+    }
+  ]
+}

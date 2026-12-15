@@ -1,0 +1,87 @@
+{
+  "title": "Bo can cover two sessions",
+  "note": "Reduce Bo’s capacity from three sessions to two. Continuity falls back to individual bookings, covering all five meetings with two tutor changes for Lime and one for Pine.",
+  "input": {
+    "groups": [
+      {
+        "group": "Lime",
+        "subject": "Reading",
+        "regular": "Ash",
+        "slots": "W1-Mon|W2-Mon|W3-Mon"
+      },
+      {
+        "group": "Pine",
+        "subject": "Writing",
+        "regular": "Cam",
+        "slots": "W1-Mon|W2-Mon"
+      }
+    ],
+    "tutors": [
+      {
+        "tutor": "Ash",
+        "subjects": "Reading",
+        "available": "W1-Mon|W3-Mon",
+        "capacity": 2
+      },
+      {
+        "tutor": "Bo",
+        "subjects": "Reading|Writing",
+        "available": "W1-Mon|W2-Mon|W3-Mon",
+        "capacity": 2
+      },
+      {
+        "tutor": "Cam",
+        "subjects": "Writing",
+        "available": "W2-Mon",
+        "capacity": 1
+      }
+    ]
+  },
+  "table": "summary",
+  "expected": [
+    {
+      "policy": "Continuity",
+      "group": "Lime",
+      "fallback": true,
+      "fallbackReason": "Insufficient remaining capacity for the series",
+      "required": 3,
+      "covered": 3,
+      "unfilled": 0,
+      "changes": 2,
+      "substitutions": 1
+    },
+    {
+      "policy": "Continuity",
+      "group": "Pine",
+      "fallback": true,
+      "fallbackReason": "No qualified tutor free at every meeting",
+      "required": 2,
+      "covered": 2,
+      "unfilled": 0,
+      "changes": 1,
+      "substitutions": 1
+    },
+    {
+      "policy": "Individual",
+      "group": "Lime",
+      "fallback": false,
+      "fallbackReason": "",
+      "required": 3,
+      "covered": 3,
+      "unfilled": 0,
+      "changes": 2,
+      "substitutions": 1
+    },
+    {
+      "policy": "Individual",
+      "group": "Pine",
+      "fallback": false,
+      "fallbackReason": "",
+      "required": 2,
+      "covered": 2,
+      "unfilled": 0,
+      "changes": 1,
+      "substitutions": 1
+    }
+  ]
+}

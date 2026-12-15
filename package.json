@@ -1,0 +1,19 @@
+{
+  "name": "tutor-thread",
+  "version": "0.2.0",
+  "description": "Preserve a student group’s regular tutor when school timetable changes disrupt a weekly series.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "tutor-thread": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}
